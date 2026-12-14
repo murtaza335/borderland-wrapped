@@ -158,6 +158,57 @@ html{-webkit-text-size-adjust:100%}
   p.sub{font-size:1rem}
 }
 @media(max-height:560px) and (orientation:landscape){section{padding-top:3rem}h1{font-size:4rem}}
+
+/* ===== SUSPENSE ===== */
+.dec{display:grid;gap:1rem;width:min(900px,100%);margin-top:1.4rem;text-align:left}
+.drow{display:grid;grid-template-columns:minmax(0,12.5rem) 1fr;gap:1.2rem;align-items:center;background:#0b0b10;border:2px solid var(--c);box-shadow:6px 6px 0 var(--c);border-radius:14px;padding:.9rem 1.2rem}
+.dn{font-family:var(--disp);font-size:clamp(3.4rem,10vw,5.6rem);line-height:1;color:var(--c);letter-spacing:.04em;opacity:.55;text-align:center;font-variant-numeric:tabular-nums}
+.dn.lock{opacity:1;animation:slam .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes slam{0%{transform:scale(1.6);filter:brightness(2.5)}100%{transform:none;filter:none}}
+.dt b{display:block;font-weight:500;font-size:clamp(1rem,2.6vw,1.2rem);line-height:1.3}
+.dt span{display:block;margin-top:.3rem;color:var(--dim);font-size:.92rem;line-height:1.4}.dt span b{display:inline;color:var(--c);font-weight:700}
+.tease{max-width:34rem;display:grid;gap:.7rem;margin-bottom:1.6rem}
+.tease p{font-size:clamp(1.15rem,3.4vw,1.6rem);line-height:1.3;color:#d8d8e2}
+.tease p b{color:var(--neon)}
+.tease p.last{font-family:var(--disp);font-size:clamp(2rem,7vw,3rem);color:var(--ink);line-height:1;letter-spacing:.03em;margin-top:.4rem}
+.flipper{perspective:1200px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fc{position:relative;width:min(330px,82vw);height:min(400px,52vh);transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,1.3,.4,1)}
+.flipper.open .fc{transform:rotateY(180deg)}
+.front,.back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid var(--c);border-radius:20px;box-shadow:9px 9px 0 var(--c);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.4rem}
+.front{background:#0b0b10;animation:beat 1.6s infinite}
+@keyframes beat{0%,100%{transform:none}12%{transform:scale(1.03)}24%{transform:none}36%{transform:scale(1.02)}}
+.flipper.open .front{animation:none}
+.front .pat{position:absolute;inset:0;font-size:2.2rem;line-height:1.5;letter-spacing:.9rem;color:var(--c);opacity:.12;word-break:break-all;padding:.5rem;overflow:hidden}
+.front .q1{position:relative;font-family:var(--disp);font-size:9rem;line-height:1;color:var(--c)}
+.front small,.back small{position:relative;letter-spacing:.3em;font-size:.7rem;color:var(--c)}
+.back{background:var(--c);color:#0b0b10;transform:rotateY(180deg);text-align:center;gap:.8rem;box-shadow:-9px 9px 0 #fff3}
+.back small{color:#0b0b10aa}
+.back .ans{font-family:var(--disp);font-size:clamp(2.4rem,9vw,3.4rem);line-height:.95}
+.back p{font-size:1rem;line-height:1.35;font-weight:500}.back p b{font-weight:700}
+.burst{position:fixed;z-index:200;font-size:1.8rem;pointer-events:none;animation:burst 1.1s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(300deg) scale(1.4);opacity:0}}
+@media(max-width:720px){.drow{grid-template-columns:1fr;gap:.2rem;padding:.8rem 1rem;text-align:center}.dn{font-size:3.6rem}.fc{height:min(380px,50vh)}.front .q1{font-size:7rem}}
+
+/* ===== LIGHT TEXT, SMALL NUMBERS ===== */
+h1{font-size:clamp(3rem,11vw,6.5rem)}
+h2{font-size:clamp(2rem,6vw,3.4rem)}
+.big{font-size:clamp(3rem,12vw,5rem)}
+.facts .big2{font-size:clamp(2.4rem,7vw,3.2rem)!important}
+.dn{font-size:clamp(2rem,6vw,2.8rem)!important}
+.drow{grid-template-columns:7rem 1fr!important;gap:.8rem!important;padding:.7rem 1rem!important;text-align:left!important;align-items:center}
+.dt b{font-size:1rem!important;text-transform:uppercase;letter-spacing:.12em}
+.front .q1{font-size:5rem!important}
+.fc{height:min(300px,44vh)!important}
+.tease p{font-size:clamp(1rem,3vw,1.2rem)!important}
+.tease p.last{font-size:clamp(1.6rem,6vw,2.2rem)!important}
+.back .ans{font-size:clamp(1.6rem,6vw,2.2rem)!important}
+.back p{font-size:.9rem!important}
+.bar .v,.row .p{font-size:1.2rem!important}
+.card .nm{font-size:1.9rem!important}
+.chip{font-size:.9rem!important}
+p.sub{font-size:1rem!important;margin-top:.6rem}
+.stars{font-size:1.8rem}
+@media(max-width:720px){.drow{grid-template-columns:6.2rem 1fr!important;text-align:left!important}.dn{font-size:2.2rem!important}.facts .big2{font-size:2.6rem!important}h1{font-size:clamp(2.8rem,15vw,4.5rem)}}
 </style>
 </head>
 <body>
@@ -169,23 +220,15 @@ html{-webkit-text-size-adjust:100%}
   <div class="kicker reveal">Scavenger Hunt · 14 December 2026</div>
   <h1 class="reveal glitch" style="--i:1" data-t="BORDERLAND">BORDERLAND</h1>
   <h1 class="reveal" style="--i:2;color:var(--heart)">WRAP</h1>
-  <div class="visa reveal" style="--i:3">VISA ISSUED · 12 GAMES · 4 SUITS · 1 DAY<br><span style="color:var(--dim);font-size:.8em">your survival, in numbers</span></div>
+  <div class="visa reveal" style="--i:3">VISA ISSUED · 12 GAMES · 4 SUITS</div>
   <div class="hint">SCROLL ↓</div>
 </section>
 
 <!-- 1 OVERALL -->
 <section class="d" id="s1">
-  <div class="kicker reveal">The day, overall</div>
-  <h2 class="reveal" style="--i:1">THE GAMES<br>WERE PLAYED.</h2>
-  <div class="grid">
-    <div class="stat reveal" style="--i:2;--c:var(--heart)"><b data-n="16">0</b><span>Team slots</span></div>
-    <div class="stat reveal" style="--i:3;--c:var(--dia)"><b data-n="__ACTIVE__">0</b><span>Teams scored</span></div>
-    <div class="stat reveal" style="--i:4;--c:var(--spade)"><b data-n="__PLAYERS__" data-plus="+">0</b><span>Players</span></div>
-    <div class="stat reveal" style="--i:5;--c:var(--club)"><b data-n="__POINTS__">0</b><span>Points earned</span></div>
-    <div class="stat reveal" style="--i:6;--c:var(--heart)"><b data-n="__PLAYED__">0</b><span>Games played</span></div>
-    <div class="stat reveal" style="--i:7;--c:var(--dia)"><b data-n="12">0</b><span>Games to survive</span></div>
-  </div>
-  <p class="sub reveal" style="--i:8">Two phases, twelve games, <b>six surprise random events</b>, and a lot of walking.</p>
+  <div class="kicker reveal">The day</div>
+  <h2 class="reveal" style="--i:1">BY THE<br>NUMBERS</h2>
+  <div class="dec" id="dec"></div>
 </section>
 
 <!-- 2 SUITS -->
@@ -199,7 +242,7 @@ html{-webkit-text-size-adjust:100%}
 <!-- 3 GAMES -->
 <section class="c" id="s3">
   <div class="kicker reveal">Game by game</div>
-  <h2 class="reveal" style="--i:1">WHICH GAMES<br>PAID OUT?</h2>
+  <h2 class="reveal" style="--i:1">GAMES</h2>
   <div class="lb" id="gamebars"></div>
   <p class="sub reveal" id="gamenote" style="--i:5"></p>
 </section>
@@ -208,39 +251,28 @@ html{-webkit-text-size-adjust:100%}
 <section class="h" id="s4">
   <div class="kicker reveal">Survivors</div>
   <h2 class="reveal" style="--i:1">THE TOP<br>3 PLACES</h2>
-  <p class="sub reveal" style="--i:2">Four teams. One champion. A tie for second. <b>A card is dealt for each</b>. Scroll to flip them.</p>
+  <p class="sub reveal" style="--i:2">Four cards dealt.</p>
   <div class="reveal" style="--i:3;display:flex;gap:1.2rem;font-size:3.5rem;margin-top:2rem"><span style="color:var(--club)">♣</span><span style="color:var(--dia)">♦</span><span style="color:var(--spade)">♠</span><span style="color:var(--heart)">♥</span></div>
 </section>
 
 <!-- TEAMS (filled by JS) -->
 <div id="teams"></div>
 
-<!-- LEADERBOARD -->
-<section class="s" id="sboard">
-  <div class="kicker reveal">Full standings</div>
-  <h2 class="reveal" style="--i:1">THE WHOLE<br>BOARD</h2>
-  <div class="lb" id="board"></div>
-</section>
-
-<!-- FUN FACTS -->
-<section class="d" id="sfun">
-  <div class="kicker reveal">From the data</div>
-  <h2 class="reveal" style="--i:1">FUN FACTS</h2>
-  <div class="ff" id="ff"></div>
-</section>
+<!-- MYSTERIES -->
+<div id="myst"></div>
 
 <!-- FEEDBACK -->
 <section class="h" id="sfb">
   <div class="kicker reveal">You told us</div>
   <h2 class="reveal" style="--i:1">THE FEEDBACK</h2>
-  <div class="big reveal" style="--i:2;font-size:clamp(5rem,20vw,12rem)"><span id="avg">0</span><span style="font-size:.35em;color:var(--dim)">/5</span></div>
+  <div class="big reveal" style="--i:2;font-size:clamp(3.2rem,12vw,5rem)"><span id="avg">0</span><span style="font-size:.35em;color:var(--dim)">/5</span></div>
   <div class="stars reveal" style="--i:3" id="stars"></div>
   <p class="sub reveal" style="--i:4" id="fbnote"></p>
 </section>
 
 <section class="c" id="sst">
-  <div class="kicker reveal">Best stations, by your votes</div>
-  <h2 class="reveal" style="--i:1">FAN-FAVOURITE<br>STATIONS</h2>
+  <div class="kicker reveal">Votes</div>
+  <h2 class="reveal" style="--i:1">TOP STATIONS</h2>
   <div class="lb" id="stbars"></div>
 </section>
 
@@ -248,13 +280,13 @@ html{-webkit-text-size-adjust:100%}
   <div class="kicker reveal">In your words</div>
   <h2 class="reveal" style="--i:1">THE RECEIPTS</h2>
   <div class="quotes" id="quotes"></div>
-  <p class="sub reveal" style="--i:6">Next time: <b>split the phases over two days</b>, shorter walks (or bikes!), prizes beyond 1st place, and more even match-ups.</p>
+  <p class="sub reveal" style="--i:6">Next time: two days, shorter walks, more prizes.</p>
 </section>
 
 <!-- END -->
 <section class="c" id="send">
   <div class="end reveal">GAME CLEAR</div>
-  <p class="sub reveal" style="--i:2">Thanks to every team, volunteer and station judge who made the Borderland real for a day.<br><b>See you in the next game.</b></p>
+  <p class="sub reveal" style="--i:2">Thanks for playing.</p>
   <button class="btn reveal" style="--i:3" onclick="document.documentElement.scrollTo({top:0})">↑ Play again</button>
 </section>
 
@@ -304,27 +336,27 @@ const sTot=[0,1,2,3].map(s=>T.reduce((a,t)=>a+t.suit[s],0));
 const maxS=Math.max(...sTot);
 $('#suitbars').innerHTML=SUITS.map((s,i)=>`<div class="bar reveal" style="--c:${s.c};--i:${i+2}"><div class="ic">${s.i}</div><div><small>${s.k} · ${s.tag}</small><div class="tr"><div class="fl" data-w="${sTot[i]/maxS*100}"></div></div></div><div class="v">${fmt(sTot[i])}</div></div>`).join('');
 const topS=sTot.indexOf(maxS), lowS=sTot.indexOf(Math.min(...sTot));
-$('#suitnote').innerHTML=`<b>${SUITS[topS].k} ${SUITS[topS].i}</b> paid out the most points. <b>${SUITS[lowS].k} ${SUITS[lowS].i}</b> was the stingiest.`;
+$('#suitnote').innerHTML=`<b>${SUITS[topS].k} ${SUITS[topS].i}</b> paid most`;
 
 /* ---------- game bars ---------- */
 const order=GAMES.map((g,i)=>i).sort((a,b)=>gTot[b]-gTot[a]), maxG=gTot[order[0]];
 $('#gamebars').innerHTML=order.map((gi,k)=>{const s=SUITS[Math.floor(gi/3)];return `<div class="row reveal" style="--i:${k};--bc:${s.c.slice(4,-1)?s.c:s.c}"><div class="r">${s.i}</div><div class="t"><div class="f" data-w="${gTot[gi]/maxG*100}" style="background:${s.c}"></div><span>${GAMES[gi]} <small style="color:var(--dim)">· ${gCnt[gi]} teams scored</small></span></div><div class="p">${fmt(gTot[gi])}</div></div>`}).join('');
 const mostScorers=gCnt.indexOf(Math.max(...gCnt)), fewest=gTot.indexOf(Math.min(...gTot));
-$('#gamenote').innerHTML=`<b>${GAMES[order[0]]}</b>, <b>${GAMES[order[1]]}</b> and <b>${GAMES[order[2]]}</b> were the big earners. <b>${GAMES[mostScorers]}</b> let the most teams through (${gCnt[mostScorers]}). <b>${GAMES[fewest]}</b> was the toughest nut to crack.`;
+$('#gamenote').innerHTML=`Hard games paid most`;
 
 /* ---------- team cards ---------- */
 const podium=[
- {t:T[0],rank:"1ST PLACE",face:"A",suit:0,line:"Champions of the Borderland",tie:false},
- {t:T[1],rank:"2ND PLACE",face:"K",suit:1,line:"Tied for second",tie:true},
- {t:T[2],rank:"2ND PLACE",face:"K",suit:2,line:"Tied for second",tie:true},
  {t:T[3],rank:"3RD PLACE",face:"Q",suit:3,line:"On the podium",tie:false},
+ {t:T[2],rank:"2ND PLACE",face:"K",suit:2,line:"Tied for second",tie:true},
+ {t:T[1],rank:"2ND PLACE",face:"K",suit:1,line:"Tied for second",tie:true},
+ {t:T[0],rank:"1ST PLACE",face:"A",suit:0,line:"Champions of the Borderland",tie:false},
 ];
 // order: reveal bottom-up (3rd → 2nd → 2nd → 1st)
 const flavour={
- "Khushposh":t=>[`Strongest in <b>Hearts ♥</b> and <b>Diamonds ♦</b>: 4 of 5 points in each.`,`Highest score of the day, with only <b>${t.played} of 12</b> games played.`,`The smallest squad in the top 4: just <b>3 players</b>.`],
- "Team Scavenger":t=>[`Played <b>11 of 12</b> games, tied for the most of any team.`,`Perfect <b>Multilegged Race</b> and a rock-solid ♦ and ♣: 4 points each.`,`First to arrive at <b>Range Guesser</b>.`],
- "Queen of Hearts 2":t=>[`<b>8 of their 12 points</b> came from Diamonds ♦ and Spades ♠.`,`Won the <b>most arrival bonuses</b> of any team: 2 (first to <b>Cheekne Wala</b> and <b>Ballpoint Carry</b>).`,`A trio that matched a five-person squad point for point.`],
- "Juice Pilado":t=>[`Only team to bag <b>2 random-event points</b>.`,`<b>4 of 5</b> in Clubs ♣, tied for the best clubs score.`,`Played <b>11 of 12</b> games and scored in nearly all of them.`],
+ "Khushposh":t=>["Strongest in ♥ and ♦"],
+ "Team Scavenger":t=>["11 games played"],
+ "Queen of Hearts 2":t=>["2 arrival bonuses"],
+ "Juice Pilado":t=>["2 random-event points"],
 };
 let th='';
 podium.forEach((p,i)=>{const s=SUITS[p.suit],t=p.t,c=s.c,fl=(flavour[t.n]||(()=>[]))(t);
@@ -333,38 +365,52 @@ podium.forEach((p,i)=>{const s=SUITS[p.suit],t=p.t,c=s.c,fl=(flavour[t.n]||(()=>
  <div class="facts"><div class="big2 reveal" style="--i:2" ><span data-n="${t.total}" data-dec="${t.total%1?1:0}">0</span><small style="font-size:.3em;color:var(--dim)"> pts</small></div>
  ${p.tie?`<div class="reveal" style="--i:2"><span class="tie">Tied 2nd · 12 pts each</span></div>`:''}
  <div class="mini reveal" style="--i:3">${SUITS.map((x,k)=>`<div style="color:${x.c}"><i>${x.i}</i><b>${fmt(t.suit[k])}</b></div>`).join('')}</div>
- ${fl.map((f,k)=>`<div class="chip reveal" style="--i:${4+k};--c:${c}">${f}</div>`).join('')}</div></div></section>`});
+ ${fl.slice(0,1).map((f,k)=>`<div class="chip reveal" style="--i:${4+k};--c:${c}">${f}</div>`).join('')}</div></div></section>`});
 $('#teams').innerHTML=th;
 
-/* ---------- leaderboard ---------- */
-const mx=T[0].total;
-$('#board').innerHTML=T.map((t,i)=>{const rk=1+T.findIndex(x=>x.total===t.total);return `<div class="row reveal ${i<4?'top':''}" style="--i:${i};--bc:${i<4?'#ffb938':'#7fd4ff55'}"><div class="r">${rk}</div><div class="t"><div class="f" data-w="${t.total/mx*100}" style="background:${i<4?'#ffb938':'#46586a'}"></div><span>${t.n}</span></div><div class="p">${fmt(t.total)}</div></div>`}).join('');
 
-/* ---------- fun facts ---------- */
-const hard=[4,7,10], hardAll=hard.every(g=>T.filter(t=>t.g[g]>0).every(t=>t.g[g]===2));
-const efficient=[...T].filter(t=>t.played>0).sort((a,b)=>b.total/b.played-a.total/a.played)[0];
-const FF=[
- [0,"Few players, big score",`Khushposh scored 14 points with <b>just 3 players</b>, and Queen of Hearts 2 matched the second-place mark with the same crew size.`],
- [1,"All or nothing",`Lineup, Relay Race and Multilegged Race each paid <b>exactly 10 points</b>: five teams, 2 points each. ${hardAll?'Nobody scraped a half-point there.':''}`],
- [2,"Most efficient",`${efficient.n} averaged <b>${(efficient.total/efficient.played).toFixed(2)} points per game played</b>, the best rate on the board.`],
- [3,"Marathon legs",`Team Scavenger and Juice Pilado both played <b>11 of 12</b> games. Their legs deserve a medal.`],
- [0,"Lucky number 6",`Six random events were hidden in Phase 2. Juice Pilado grabbed 2 of them; no other team got more than 1.`],
- [1,"Photo finish",`Only <b>3 teams</b> scored in the Photo Challenge, the fewest of any game.`],
- [2,"Two queens, one court",`<b>Two</b> teams shared the Queens of Hearts name, and between them they sent in <b>5 of the 15</b> feedback responses.`],
- [3,"The late arrivals",`Little Busters turned up <b>"coming till 2 pm"</b> and still got on the board with a Multilegged Race.`],
- [0,"Zero hero",`Street Smarts played one game and got 0, but they still showed up for the Borderland.`],
-].map((f,i)=>{const s=SUITS[f[0]];return `<div class="fcard reveal" style="--i:${i%6};--c:${s.c}"><div class="fs" style="color:${s.c}">${s.i}</div><h3>${f[1]}</h3><p>${f[2]}</p></div>`}).join('');
-$('#ff').innerHTML=FF;
+/* ---------- decrypting stats ---------- */
+const best=T[0].total, maxPts=38, over10=T.filter(t=>t.total>=10).length, avgPts=totalPts/T.filter(t=>t.played>0).length;
+const DEC=[
+ [0,String(players)+'+','players'],
+ [1,String(played),'games played'],
+ [2,avgPts.toFixed(1),'avg points'],
+ [3,Math.round(best/maxPts*100)+'%','best share of all points'],
+];
+$('#dec').innerHTML=DEC.map(([k,v,l],i)=>`<div class="drow reveal" style="--i:${i+2};--c:${SUITS[k].c}"><div class="dn" data-final="${v}">${v.replace(/[0-9]/g,'#')}</div><div class="dt"><b>${l}</b></div></div>`).join('');
+function decrypt(el,delay){const fin=el.dataset.final,ch='0123456789#%?',t0=performance.now()+delay,dur=1500;
+ (function f(t){if(t<t0){requestAnimationFrame(f);return}const p=(t-t0)/dur;
+  if(p>=1){el.textContent=fin;el.classList.add('lock');return}
+  const n=Math.floor(p*fin.length);
+  el.textContent=[...fin].map((c,i)=>(i<n||!/[0-9]/.test(c))?c:ch[Math.random()*10|0]).join('');requestAnimationFrame(f)})(t0)}
+
+/* ---------- case files (mystery cards) ---------- */
+const eff=[...T].filter(t=>t.played>0).sort((a,b)=>b.total/b.played-a.total/a.played)[0];
+const MY=[
+ {s:0,t:["Which game let the most teams through?"],a:GAMES[mostScorers],d:`${gCnt[mostScorers]} teams scored`},
+ {s:1,t:["Three games paid out the same total.","Guess them."],a:"Lineup · Relay · Multilegged",d:"The hard ones"},
+ {s:2,t:["Who got the most points per game?"],a:eff.n,d:`${(eff.total/eff.played).toFixed(2)} per game`},
+ {s:3,t:["Six random events. One team found two."],a:"Juice Pilado",d:"Only double"},
+ {s:0,t:["Which game was the most brutal?"],a:GAMES[fewest],d:`${gCnt[fewest]} teams scored`},
+ {s:1,t:["Two top places. Only 3 players each."],a:"Khushposh & Queen of Hearts 2",d:"Size isn't everything"},
+ {s:2,t:["How far was 1st from 4th?"],a:`${fmt(T[0].total-T[3].total)} points`,d:`${fmt(T[0].total)} vs ${fmt(T[3].total)}`},
+ {s:3,t:["Who won the race to a station, twice?"],a:"Queen of Hearts 2",d:"Fastest feet"},
+];
+$('#myst').innerHTML=MY.map((m,i)=>{const su=SUITS[m.s];return `<section class="${['h','d','s','c'][m.s]}" id="myst${i}"><div class="kicker reveal">Case file ${String(i+1).padStart(2,'0')} / ${String(MY.length).padStart(2,'0')}</div>
+ <div class="tease">${m.t.map((l,k)=>`<p class="reveal ${k==m.t.length-1?'last':''}" style="--i:${k+1}">${l}</p>`).join('')}</div>
+ <div class="flipper reveal" style="--i:${m.t.length+2};--c:${su.c}" onclick="flip(this)"><div class="fc"><div class="front"><div class="pat">${su.i.repeat(30)}</div><div class="q1">?</div><small>TAP TO REVEAL</small></div><div class="back"><small>THE ANSWER</small><div class="ans">${m.a}</div><p>${m.d}</p></div></div></div></section>`}).join('');
+function flip(el){if(el.classList.contains('open'))return;el.classList.add('open');const r=el.getBoundingClientRect();
+ for(let i=0;i<18;i++){const e=document.createElement('span');e.className='burst';e.textContent=SUITS[(i+0)%4].i;e.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;color:${SUITS[i%4].c};--x:${(Math.random()-.5)*360}px;--y:${(Math.random()-.5)*420}px`;document.body.appendChild(e);setTimeout(()=>e.remove(),1200)}}
+
 
 /* ---------- feedback ---------- */
 const avg=FB.reduce((a,x)=>a+x[0],0)/FB.length;
 $('#stars').textContent='★'.repeat(Math.round(avg))+'☆'.repeat(5-Math.round(avg));
 const fives=FB.filter(x=>x[0]===5).length;
-$('#fbnote').innerHTML=`Average rating from <b>${FB.length} responses</b>. <b>${fives}</b> perfect 5s. The idea won everyone over; execution and fatigue got the notes.`;
+$('#fbnote').innerHTML=`${FB.length} responses`;
 const stE=Object.entries(ST).sort((a,b)=>b[1]-a[1]), stMax=stE[0][1], sIc=["♣","♥","♠","♦"];
 $('#stbars').innerHTML=stE.map(([n,v],i)=>`<div class="row reveal" style="--i:${i}"><div class="r" style="color:var(--club)">${sIc[i]}</div><div class="t"><div class="f" data-w="${v/stMax*100}" style="background:var(--club)"></div><span>${n}</span></div><div class="p">${v}</div></div>`).join('');
-$('#sst h2').insertAdjacentHTML('afterend',`<p class="sub reveal" style="--i:1;margin:0 0 1rem"><b>${stE[0][0]}</b> took the crown with ${stE[0][1]} votes (of ${FB.length} responses).</p>`);
-$('#quotes').innerHTML=QUOTES.map((q,i)=>`<div class="q reveal" style="--i:${i%5}">“${q[0]}”<small>— ${q[1]}</small></div>`).join('');
+$('#quotes').innerHTML=[QUOTES[0],QUOTES[1],QUOTES[2],QUOTES[4]].map((q,i)=>`<div class="q reveal" style="--i:${i%5}">“${q[0]}”<small>— ${q[1]}</small></div>`).join('');
 
 /* ---------- engine ---------- */
 // background rain of suits
@@ -376,6 +422,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{
   if(e.isIntersecting){const s=e.target;s.classList.add('on');
    dots.childNodes.forEach((d,i)=>d.classList.toggle('on',secs[i]===s));
    s.querySelectorAll('[data-n]:not(.done)').forEach(el=>{el.classList.add('done');count(el)});
+   s.querySelectorAll('[data-final]:not(.done)').forEach((el,i)=>{el.classList.add('done');decrypt(el,600+i*450)});
    setTimeout(()=>s.querySelectorAll('[data-w]').forEach(b=>b.style.width=b.dataset.w+'%'),250);
   }
 }),{rootMargin:'-45% 0px -45% 0px'});
