@@ -94,7 +94,7 @@ section.on .reveal{opacity:1;transform:none}
 /* facts */
 .ff{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;width:min(1000px,100%);margin-top:1.5rem;text-align:left}
 .fcard{border:1px solid #fff2;background:#ffffff07;border-radius:16px;padding:1.3rem;position:relative}
-.fcard .s{position:absolute;right:1rem;top:.6rem;font-size:2rem;opacity:.5}
+.fcard .fs{position:absolute;right:1rem;top:.6rem;font-size:2rem;opacity:.5}
 .fcard h3{font-family:var(--disp);font-weight:400;font-size:1.9rem;color:var(--c);line-height:1;margin-bottom:.4rem}
 .fcard p{color:#cfcfda;font-size:.95rem;line-height:1.4}
 /* feedback */
@@ -353,7 +353,7 @@ const FF=[
  [2,"Two queens, one court",`<b>Two</b> teams shared the Queens of Hearts name, and between them they sent in <b>5 of the 15</b> feedback responses.`],
  [3,"The late arrivals",`Little Busters turned up <b>"coming till 2 pm"</b> and still got on the board with a Multilegged Race.`],
  [0,"Zero hero",`Street Smarts played one game and got 0, but they still showed up for the Borderland.`],
-].map((f,i)=>{const s=SUITS[f[0]];return `<div class="fcard reveal" style="--i:${i%6};--c:${s.c}"><div class="s" style="color:${s.c}">${s.i}</div><h3>${f[1]}</h3><p>${f[2]}</p></div>`}).join('');
+].map((f,i)=>{const s=SUITS[f[0]];return `<div class="fcard reveal" style="--i:${i%6};--c:${s.c}"><div class="fs" style="color:${s.c}">${s.i}</div><h3>${f[1]}</h3><p>${f[2]}</p></div>`}).join('');
 $('#ff').innerHTML=FF;
 
 /* ---------- feedback ---------- */
